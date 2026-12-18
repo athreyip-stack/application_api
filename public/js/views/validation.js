@@ -1,4 +1,4 @@
-import { call, esc, state, toast, parseTrace, arrow, codeClass } from '../api.js';
+import { call, esc, state, toast, parseTrace, arrow, codeClass, isDemo } from '../api.js';
 
 const LANES = ['Browser', 'Router', 'Validator', 'Workflow', 'Working copy'];
 const STAGE_LANE = { router: 1, validator: 2, workflow: 3, data: 4 };
@@ -77,7 +77,7 @@ export default {
         <div><div class="kicker">Validation evidence</div><h1>Control room</h1>
         <p>One lever per validation case, one signal per endpoint. Each lever sends a real request to a fresh copy of the original data, so results can be repeated and your working copy is not touched.</p></div>
         <div class="actions">
-          <button class="btn amber" id="runall" type="button">Pull all levers and save evidence</button>
+          <button class="btn amber" id="runall" type="button">${isDemo() ? 'Pull all levers' : 'Pull all levers and save evidence'}</button>
           <button class="btn ghost" id="export" type="button">Download CSV</button>
         </div>
       </div>
@@ -101,6 +101,10 @@ export default {
       <section class="panel" style="margin-top:18px" aria-live="polite" id="replay"></section>`;
 
     const drawSaved = () => {
+      if (isDemo()) {
+        root.querySelector('#saved').innerHTML = 'Live demo: results stay in this page. Use <b>Download CSV</b> to keep them. Running the project locally (<code>npm run validate</code>) also writes them to <code>output/</code>.';
+        return;
+      }
       root.querySelector('#saved').innerHTML = v.saved
         ? `Evidence saved at ${esc(new Date(v.saved).toLocaleTimeString())} to <code>output/validation-results.csv</code>, <code>output/validation-results.json</code> and <code>output/evidence/</code>.`
         : 'Pull all levers to write the evidence files to the <code>output/</code> folder.';
@@ -128,7 +132,7 @@ export default {
           <td class="small">${esc(r ? r.expected : '—')}</td>
           <td class="small">${esc(r ? r.observed : 'not run yet')}</td>
           <td><span class="verdict ${r ? r.pass_fail : 'NONE'}">${r ? r.pass_fail : '—'}</span></td>
-          <td class="small mono">${r && v.saved ? esc(r.evidence) : '—'}</td></tr>`;
+          <td class="small mono">${r && v.saved ? (isDemo() ? 'in this page' : esc(r.evidence)) : '—'}</td></tr>`;
       }).join('');
       const c = cases.find((x) => x.id === selected) || cases[0];
       const r = R[c.id];
@@ -145,9 +149,9 @@ export default {
       const res = await call('POST', '/api/validation/run', ids ? { ids } : {});
       if (!res.ok) { toast(`Run failed · ${res.status}`, true); return; }
       for (const r of res.body.results) v.results[r.test_id] = r;
-      if (res.body.wrote_files) v.saved = new Date().toISOString();
+      if (res.body.wrote_files || res.body.demo) v.saved = new Date().toISOString();
       const fails = res.body.results.filter((r) => r.pass_fail !== 'PASS').length;
-      toast(ids ? `${ids[0]}: ${res.body.results[0].pass_fail} · ${res.body.results[0].observed}` : `${res.body.results.length - fails} of ${res.body.results.length} passed · evidence saved`, fails > 0);
+      toast(ids ? `${ids[0]}: ${res.body.results[0].pass_fail} · ${res.body.results[0].observed}` : `${res.body.results.length - fails} of ${res.body.results.length} passed${isDemo() ? '' : ' · evidence saved'}`, fails > 0);
       drawSaved();
       draw();
     };

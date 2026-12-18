@@ -3,3 +3,4 @@ output/applications.working.json
 output/*.tmp
 .DS_Store
 .env
+dist/

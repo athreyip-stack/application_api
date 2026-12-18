@@ -4,6 +4,13 @@ A REST API to **create**, **list** and **change the status of** job applications
 
 | | |
 |---|---|
+| **Live demo** | **https://athreyip-stack.github.io/application_api/** |
+| **Repository** | https://github.com/athreyip-stack/application_api |
+
+The live demo needs no install. It runs the same API code in your browser (see [Live demo](#live-demo)). To run the real server, follow the [Quick start](#quick-start-on-a-mac).
+
+| | |
+|---|---|
 | Runtime | Node.js 18.17 or newer (tested on Node 22) |
 | Server | Express 4: one dependency, no build step |
 | Web app | Plain HTML, CSS and JavaScript modules, served by the same server |
@@ -50,6 +57,7 @@ Press **Ctrl+C** in the terminal to stop. If port 3000 is busy, run `PORT=3001 n
 | `npm test` | Runs the automated tests |
 | `npm run validate` | Runs the 13 validation cases and writes the evidence to `output/` |
 | `npm run reset` | Deletes the working copy so the next start rebuilds it from the original data (stop the server first) |
+| `npm run build:demo` | Builds the static live demo into `dist/` |
 
 ## The web app
 
@@ -62,6 +70,20 @@ Press **Ctrl+C** in the terminal to stop. If port 3000 is busy, run `PORT=3001 n
 | **Control room** | One lever per validation case and one signal per endpoint. Pull all levers to save the evidence files | all |
 
 **Reset data** in the top bar rebuilds the working copy from the original file.
+
+## Live demo
+
+**https://athreyip-stack.github.io/application_api/**
+
+GitHub Pages can only serve static files, so it cannot run the Node server. The demo therefore runs the API **inside the browser**:
+
+- `scripts/build-demo.js` copies the web app and bundles the shared API code into `js/demo-engine.js`: the request handler (`src/handlers.js`), field rules and workflow (`src/rules.js`), the input checks (`src/profile.js`), the store (`src/store.js`) and the validation cases (`src/cases.js`). The server uses exactly the same files, so the demo gives the same responses, status codes and trace headers.
+- The four supplied files are embedded unchanged, and the same start-up checks run on them.
+- Changes are kept in the visitor's own browser storage, so each visitor gets their own copy. **Reset data** starts again from the original file.
+- In the Control room, all 13 cases run in the page. Use **Download CSV** to keep the results. Only the local server writes the files in `output/`.
+- A yellow **Live demo · runs in your browser** label in the top bar shows when you are in demo mode.
+
+`.github/workflows/pages.yml` rebuilds and publishes the demo on every push to `main`. It runs `npm test` and `npm run validate` first, so a failing test stops the deployment.
 
 ## API
 
@@ -234,6 +256,7 @@ T01–T03 are the template's three rows (normal input, missing or empty input, c
 - **No delete or edit endpoint.** Only the three required operations, plus reading one application.
 - **File storage.** The working copy is one JSON file, saved on every change. That is fine for one person on one machine, but it is not for many users at once.
 - **Request log and trace** are kept in memory and cleared on restart or reset.
+- **Live demo** runs the API in the browser, not on a server. It cannot be called with curl, and its data is kept per browser. Use the local server for API testing.
 - **Fonts** load from Google Fonts when online. Offline, the app falls back to system fonts and still works.
 - **Synthetic data only.** No real people, credentials or personal information are in this repository.
 
@@ -243,15 +266,21 @@ T01–T03 are the template's three rows (normal input, missing or empty input, c
 application-api/
 ├── server.js                    starts the API and web app on port 3000
 ├── src/
-│   ├── app.js                   routes: create, list, status (+ trace header)
+│   ├── handlers.js              the API: create, list, status (+ trace header), shared by server and demo
+│   ├── app.js                   Express server that calls handlers.js
 │   ├── rules.js                 allowed values, ISO date check, status workflow
-│   ├── store.js                 loads and checks the input, keeps the working copy
-│   ├── validation.js            the 13 validation cases and evidence writer
+│   ├── profile.js               checks the input files and reports what it found
+│   ├── store.js                 the applications and their history (working copy)
+│   ├── file-store.js            reads data/original and saves the working copy to output/
+│   ├── cases.js                 the 13 validation cases
+│   ├── validation.js            runs the cases over real HTTP and writes the evidence
+│   ├── browser-engine.js        runs handlers.js in the browser for the live demo
 │   └── csv.js                   CSV reader and writer
 ├── public/                      web app (index.html, styles.css, js/views/*)
 ├── data/original/               the four supplied files, never modified
 ├── output/                      validation results and evidence (working copy is created here)
-├── scripts/                     validate.js, reset.js
+├── scripts/                     validate.js, reset.js, build-demo.js
+├── .github/workflows/pages.yml  builds and publishes the live demo
 ├── test/api.test.js             automated tests
 └── docs/screenshots/
 ```

@@ -89,7 +89,7 @@ function diagram(meta, total, live) {
   ${node({ x: 24, y: 436, w: 200, h: 64, title: 'mock-input.json', sub: input.cross_check.matches_csv ? 'cross-check ✓ same rows' : 'cross-check ✕ differs' })}
   ${node({ x: 24, y: 522, w: 200, h: 64, title: 'data-dictionary.csv', sub: `${input.dictionary.length} field meanings` })}
   ${node({ x: 494, y: 436, w: 190, h: 72, title: 'Loader', sub: `${input.non_iso_submitted_dates} dates flagged` })}
-  ${node({ x: 734, y: 430, w: 230, h: 84, title: 'Working copy', sub: 'applications.working.json', live: `${total} applications now`, stroke: '#ffc24b', fill: '#2a2414' })}
+  ${node({ x: 734, y: 430, w: 230, h: 84, title: 'Working copy', sub: meta.mode === 'demo' ? 'kept in this browser' : 'applications.working.json', live: `${total} applications now`, stroke: '#ffc24b', fill: '#2a2414' })}
   ${node({ x: 1004, y: 430, w: 190, h: 84, title: 'Evidence', sub: 'output/evidence/', live: 'written by the control room', dashed: true })}
 </svg>`;
 }
@@ -116,7 +116,7 @@ function inputPanel(meta) {
   </div>
   <h3 style="font-size:14px;margin:16px 0 6px">Notes from the loader</h3>
   <ul class="issues">${issues.map((x) => `<li class="${x.level}">${esc(x.message)}</li>`).join('')}</ul>
-  <p class="small muted" style="margin:12px 0 0">Changes go to <code>${esc(meta.working_copy)}</code>. Use <b>Reset data</b> to rebuild it from the original file.</p>`;
+  <p class="small muted" style="margin:12px 0 0">${meta.mode === 'demo' ? 'Live demo: changes are kept in this browser only, so every visitor gets their own copy.' : `Changes go to <code>${esc(meta.working_copy)}</code>.`} Use <b>Reset data</b> to rebuild it from the original file.</p>`;
 }
 
 export default {

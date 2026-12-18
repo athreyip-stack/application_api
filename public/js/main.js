@@ -1,4 +1,4 @@
-import { call, toast, loadMeta, state } from './api.js';
+import { call, toast, loadMeta, state, isDemo } from './api.js';
 import overview from './views/overview.js';
 import applications from './views/applications.js';
 import create from './views/create.js';
@@ -29,7 +29,7 @@ async function health() {
   const res = await call('GET', '/api/health');
   el.classList.toggle('up', res.ok);
   el.classList.toggle('down', !res.ok);
-  el.querySelector('span').textContent = res.ok ? `API online · ${res.body.applications} applications` : 'API offline';
+  el.querySelector('span').textContent = res.ok ? `${isDemo() ? 'Demo API' : 'API online'} · ${res.body.applications} applications` : 'API offline';
 }
 
 document.getElementById('reset').addEventListener('click', async () => {
@@ -45,6 +45,7 @@ document.getElementById('reset').addEventListener('click', async () => {
   }
 });
 
+document.getElementById('demo-chip').hidden = !isDemo();
 window.addEventListener('hashchange', route);
 window.addEventListener('app:changed', health);
 route();

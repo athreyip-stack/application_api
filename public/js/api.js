@@ -1,6 +1,23 @@
 // Small client for the API plus shared helpers for the views.
 
+export const isDemo = () => Boolean(window.DemoEngine);
+
 export async function call(method, url, body, { raw } = {}) {
+  if (window.DemoEngine) {
+    // Live demo: the same handler as the server, running in this page.
+    const started = performance.now();
+    const r = await window.DemoEngine.request(method, url, body, { raw });
+    return {
+      ok: r.status >= 200 && r.status < 300,
+      status: r.status,
+      body: r.body,
+      trace: (r.headers && r.headers['X-Request-Trace']) || '',
+      ms: Math.max(1, Math.round(performance.now() - started)),
+      method,
+      url,
+      sent: raw !== undefined ? raw : body,
+    };
+  }
   const init = { method, headers: {} };
   if (raw !== undefined) {
     init.headers['Content-Type'] = 'application/json';
