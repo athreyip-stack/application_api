@@ -1,0 +1,14 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: create an application with valid fields,201; new id APPLICATION-0025; status pending,201; id APPLICATION-0025; status pending,PASS,output/evidence/T01.json
+T02,Missing or empty input: create with an empty body,"400 VALIDATION_FAILED; role, reviewer_role and submitted_date are required",400 VALIDATION_FAILED; role is required; reviewer_role is required; submitted_date is required,PASS,output/evidence/T02.json
+T03,Constraint violation: move a closed application back to pending,409 INVALID_TRANSITION; closed → pending is not allowed; record unchanged,409 INVALID_TRANSITION; current closed; allowed next: open,PASS,output/evidence/T03.json
+T04,List every application,200; total 24 (rows in practice-data.csv),200; total 24; items 24,PASS,output/evidence/T04.json
+T05,List with filter status=pending,"200; 10 items, all pending",200; total 10; statuses pending,PASS,output/evidence/T05.json
+T06,List with an unknown status filter (banana),400 INVALID_FILTER,"400 INVALID_FILTER; status must be one of: pending, open, closed",PASS,output/evidence/T06.json
+T07,Move APPLICATION-0001 from pending to open,200; previous pending; now open,200; previous pending; now open,PASS,output/evidence/T07.json
+T08,Change status with an empty body,400 VALIDATION_FAILED; status is required,400 VALIDATION_FAILED; status is required,PASS,output/evidence/T08.json
+T09,Change status to an unknown value (banana),"400 VALIDATION_FAILED; status must be pending, open or closed","400 VALIDATION_FAILED; status must be one of: pending, open, closed",PASS,output/evidence/T09.json
+T10,Change status of an id that does not exist,404 NOT_FOUND,404 NOT_FOUND; Application APPLICATION-9999 was not found.,PASS,output/evidence/T10.json
+T11,"Create with a placeholder date (""Submitted Date 9"")",400 VALIDATION_FAILED; submitted_date must be ISO 8601,"400 VALIDATION_FAILED; submitted_date must be an ISO 8601 date or date-time, for example 2026-12-18",PASS,output/evidence/T11.json
+T12,Create with a status already set (closed),400 VALIDATION_FAILED; status must not be sent,400 VALIDATION_FAILED; status must not be sent: new applications always start as pending,PASS,output/evidence/T12.json
+T13,Create with a body that is not valid JSON,400 INVALID_JSON,400 INVALID_JSON; The request body is not valid JSON.,PASS,output/evidence/T13.json

@@ -1,0 +1,24 @@
+{
+  "test_id": "T13",
+  "test_case": "Create with a body that is not valid JSON",
+  "category": "missing",
+  "endpoint": "POST /api/applications",
+  "request": {
+    "method": "POST",
+    "path": "/api/applications",
+    "body": "{\"role\": \"agent\","
+  },
+  "expected": "400 INVALID_JSON",
+  "observed": "400 INVALID_JSON; The request body is not valid JSON.",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T13.json",
+  "response": {
+    "status": 400,
+    "trace": "router:ok,validator:fail",
+    "body": {
+      "error": "INVALID_JSON",
+      "message": "The request body is not valid JSON."
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.777Z"
+}

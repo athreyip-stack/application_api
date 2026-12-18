@@ -1,0 +1,34 @@
+{
+  "test_id": "T11",
+  "test_case": "Create with a placeholder date (\"Submitted Date 9\")",
+  "category": "constraint",
+  "endpoint": "POST /api/applications",
+  "request": {
+    "method": "POST",
+    "path": "/api/applications",
+    "body": {
+      "role": "owner",
+      "reviewer_role": "viewer",
+      "submitted_date": "Submitted Date 9"
+    }
+  },
+  "expected": "400 VALIDATION_FAILED; submitted_date must be ISO 8601",
+  "observed": "400 VALIDATION_FAILED; submitted_date must be an ISO 8601 date or date-time, for example 2026-12-18",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T11.json",
+  "response": {
+    "status": 400,
+    "trace": "router:ok,validator:fail",
+    "body": {
+      "error": "VALIDATION_FAILED",
+      "message": "The application was not created.",
+      "details": [
+        {
+          "field": "submitted_date",
+          "message": "must be an ISO 8601 date or date-time, for example 2026-12-18"
+        }
+      ]
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.771Z"
+}

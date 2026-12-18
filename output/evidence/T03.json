@@ -1,0 +1,31 @@
+{
+  "test_id": "T03",
+  "test_case": "Constraint violation: move a closed application back to pending",
+  "category": "constraint",
+  "endpoint": "PATCH /api/applications/:id/status",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0004/status",
+    "body": {
+      "status": "pending"
+    }
+  },
+  "expected": "409 INVALID_TRANSITION; closed → pending is not allowed; record unchanged",
+  "observed": "409 INVALID_TRANSITION; current closed; allowed next: open",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T03.json",
+  "response": {
+    "status": 409,
+    "trace": "router:ok,validator:ok,workflow:fail",
+    "body": {
+      "error": "INVALID_TRANSITION",
+      "message": "The status was not changed. closed → pending is not an allowed move.",
+      "current_status": "closed",
+      "requested_status": "pending",
+      "allowed_next": [
+        "open"
+      ]
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.741Z"
+}

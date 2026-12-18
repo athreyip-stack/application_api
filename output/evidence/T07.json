@@ -1,0 +1,38 @@
+{
+  "test_id": "T07",
+  "test_case": "Move APPLICATION-0001 from pending to open",
+  "category": "normal",
+  "endpoint": "PATCH /api/applications/:id/status",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0001/status",
+    "body": {
+      "status": "open"
+    }
+  },
+  "expected": "200; previous pending; now open",
+  "observed": "200; previous pending; now open",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T07.json",
+  "response": {
+    "status": 200,
+    "trace": "router:ok,validator:ok,workflow:ok,data:ok",
+    "body": {
+      "previous_status": "pending",
+      "application": {
+        "application_id": "APPLICATION-0001",
+        "role": "owner",
+        "status": "open",
+        "submitted_date": "Submitted Date 1",
+        "reviewer_role": "recruiter",
+        "source": "practice-data.csv",
+        "submitted_date_is_iso": false,
+        "allowed_next": [
+          "pending",
+          "closed"
+        ]
+      }
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.756Z"
+}

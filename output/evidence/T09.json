@@ -1,0 +1,32 @@
+{
+  "test_id": "T09",
+  "test_case": "Change status to an unknown value (banana)",
+  "category": "constraint",
+  "endpoint": "PATCH /api/applications/:id/status",
+  "request": {
+    "method": "PATCH",
+    "path": "/api/applications/APPLICATION-0001/status",
+    "body": {
+      "status": "banana"
+    }
+  },
+  "expected": "400 VALIDATION_FAILED; status must be pending, open or closed",
+  "observed": "400 VALIDATION_FAILED; status must be one of: pending, open, closed",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T09.json",
+  "response": {
+    "status": 400,
+    "trace": "router:ok,validator:fail",
+    "body": {
+      "error": "VALIDATION_FAILED",
+      "message": "The status was not changed.",
+      "details": [
+        {
+          "field": "status",
+          "message": "must be one of: pending, open, closed"
+        }
+      ]
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.764Z"
+}

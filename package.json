@@ -1,0 +1,20 @@
+{
+  "name": "application-api",
+  "version": "1.0.0",
+  "description": "REST API to create, list and change the status of job applications, with a visual UI and recorded validation evidence. Uses synthetic practice data only.",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "validate": "node scripts/validate.js",
+    "test": "node --test test/api.test.js",
+    "reset": "node scripts/reset.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

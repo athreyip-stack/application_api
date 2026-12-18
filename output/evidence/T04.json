@@ -1,0 +1,332 @@
+{
+  "test_id": "T04",
+  "test_case": "List every application",
+  "category": "normal",
+  "endpoint": "GET /api/applications",
+  "request": {
+    "method": "GET",
+    "path": "/api/applications"
+  },
+  "expected": "200; total 24 (rows in practice-data.csv)",
+  "observed": "200; total 24; items 24",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T04.json",
+  "response": {
+    "status": 200,
+    "trace": "router:ok,validator:ok,data:ok",
+    "body": {
+      "total": 24,
+      "filters": {},
+      "items": [
+        {
+          "application_id": "APPLICATION-0001",
+          "role": "owner",
+          "status": "pending",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0002",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0003",
+          "role": "owner",
+          "status": "pending",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0004",
+          "role": "requester",
+          "status": "closed",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0005",
+          "role": "agent",
+          "status": "closed",
+          "submitted_date": "Submitted Date 5",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0006",
+          "role": "requester",
+          "status": "pending",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0007",
+          "role": "owner",
+          "status": "closed",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0008",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0009",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0010",
+          "role": "requester",
+          "status": "closed",
+          "submitted_date": "Submitted Date 5",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0011",
+          "role": "agent",
+          "status": "open",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0012",
+          "role": "owner",
+          "status": "closed",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0013",
+          "role": "owner",
+          "status": "pending",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0014",
+          "role": "requester",
+          "status": "pending",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0015",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 5",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0016",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0017",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0018",
+          "role": "requester",
+          "status": "open",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0019",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0020",
+          "role": "requester",
+          "status": "open",
+          "submitted_date": "Submitted Date 5",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0021",
+          "role": "agent",
+          "status": "pending",
+          "submitted_date": "Submitted Date 1",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "open",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0022",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 2",
+          "reviewer_role": "recruiter",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0023",
+          "role": "agent",
+          "status": "open",
+          "submitted_date": "Submitted Date 3",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        },
+        {
+          "application_id": "APPLICATION-0024",
+          "role": "owner",
+          "status": "open",
+          "submitted_date": "Submitted Date 4",
+          "reviewer_role": "viewer",
+          "source": "practice-data.csv",
+          "submitted_date_is_iso": false,
+          "allowed_next": [
+            "pending",
+            "closed"
+          ]
+        }
+      ]
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.746Z"
+}

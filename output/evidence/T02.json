@@ -1,0 +1,38 @@
+{
+  "test_id": "T02",
+  "test_case": "Missing or empty input: create with an empty body",
+  "category": "missing",
+  "endpoint": "POST /api/applications",
+  "request": {
+    "method": "POST",
+    "path": "/api/applications",
+    "body": {}
+  },
+  "expected": "400 VALIDATION_FAILED; role, reviewer_role and submitted_date are required",
+  "observed": "400 VALIDATION_FAILED; role is required; reviewer_role is required; submitted_date is required",
+  "pass_fail": "PASS",
+  "evidence": "output/evidence/T02.json",
+  "response": {
+    "status": 400,
+    "trace": "router:ok,validator:fail",
+    "body": {
+      "error": "VALIDATION_FAILED",
+      "message": "The application was not created.",
+      "details": [
+        {
+          "field": "role",
+          "message": "is required"
+        },
+        {
+          "field": "reviewer_role",
+          "message": "is required"
+        },
+        {
+          "field": "submitted_date",
+          "message": "is required"
+        }
+      ]
+    }
+  },
+  "ran_at": "2026-12-18T16:05:35.735Z"
+}
